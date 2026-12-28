@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poke & Go"
+  short_description: "Finished agents kick their manager awake"
+  default_prompt: "Use Poke & Go to manage my delegated tasks. Keep independent work moving and report useful results or decisions."
