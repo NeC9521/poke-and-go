@@ -18,7 +18,7 @@ Use the same private per-task registry and acceptance criteria in every route. N
 - **Install:** Use the host's skill installation support or its documented skills directory. The optional `agents/openai.yaml` is OpenAI UI metadata; other hosts can ignore it.
 - **Delivery:** In a compatible ChatGPT/Codex management environment, prefer native task/turn terminal events and native durable manager wake notifications. If the host exposes only a native multi-turn wait plus a durable child-to-parent completion event, the relay pattern in bootstrap is a candidate. Only use documented/discovered tools; do not assume the same interfaces are available on every ChatGPT surface.
 - **Evidence:** The underlying event-and-relay mechanism was tested in one ChatGPT/Codex environment for idle and active receipt, concurrent completion, and isolated redispatch. The portable Poke & Go package was structurally validated; each installation still needs environment verification.
-- **Source:** [Codex App Server](https://developers.openai.com/codex/app-server) documents the client/turn lifecycle and completion events. App-server events alone do not wake an idle cloud manager.
+- **Source:** [Codex App Server](https://developers.openai.com/codex/app-server) documents the client/turn lifecycle and completion events. App-server events alone do not wake an idle cloud manager. Host-specific attention/approval events and dynamic wait membership must be verified separately; the manager cannot override permissions reserved for the user.
 
 ## Claude Code / Claude
 
