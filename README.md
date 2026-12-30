@@ -4,7 +4,7 @@
 
 工头喊一嗓子
 
-**Version:** 1.0
+**Version:** 1.1
 
 You delegate three jobs. One agent finishes in two minutes, another takes an hour, and your manager has gone idle. Why should you have to keep asking whether the work is done?
 
@@ -12,7 +12,7 @@ Poke & Go gives your AI manager a reusable workflow: workers signal when they're
 
 ## What it does
 
-- **Wake on delivery.** Use native task-completion events, including idle-manager wake-up where the host supports it.
+- **Wake on delivery.** Use native completion and actionable attention events where supported, with confirmed coverage for every newly delegated turn.
 - **Keep parallel work parallel.** Track each task separately and keep its prompts and results out of other tasks.
 - **Verify before moving on.** Check the actual output rather than trusting a "done" notification; retry or escalate only the affected task.
 - **Keep you out of the loop until it matters.** Report accepted results, meaningful blockers, and decisions that need your input.
@@ -22,6 +22,8 @@ Poke & Go gives your AI manager a reusable workflow: workers signal when they're
 
 1. Import the `poke-and-go/` skill folder or its ZIP into an environment that supports [Agent Skills](https://agentskills.io/specification).
 2. Delegate work as usual. Poke & Go detects the host's native completion and wake-up capabilities on first use and selects the simplest supported route.
+
+Every new turn is registered and its event coverage confirmed before the manager moves on. If a native relay is waiting when new work arrives, update or promptly rearm it. A fallback timer catches missed events; it does not count as real-time wake.
 
 No separate local setup command, server, API key, or third-party dependency to install. Your assistant handles capability discovery and validation. If the host requires permission for background execution, it will ask.
 
@@ -52,5 +54,14 @@ Poke & Go cannot add a runtime feature that the host does not expose. If it cann
 - `poke-and-go/references/bootstrap.md`: automatic capability selection and safe fallback.
 - `poke-and-go/references/platforms.md`: lightweight host-specific guidance.
 - `poke-and-go/references/acceptance.md`: practical completion, isolation and wake-up tests.
+
+## Poke & Go v1.1 — Never miss a poke.
+
+- **Track every handoff.** Verify that each newly delegated task is covered by the event listener.
+- **Keep up with changing queues.** Update or rearm the relay as new tasks join or existing ones finish, without blocking independent work.
+- **Wake for blockers, too.** Where supported, route actionable requests to the manager, so routine decisions don't unnecessarily interrupt the user.
+- **Keep it lightweight.** Reduce unrelated context in task handoffs and retain scheduled checks only as a fallback.
+
+No new dependencies or manual setup. Native wake-up capabilities remain host-dependent.
 
 No private project data, credentials, or account-specific configuration is included.
